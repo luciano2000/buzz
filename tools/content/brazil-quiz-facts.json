@@ -1,0 +1,179 @@
+{
+ "slug": "brazil-quiz-facts",
+ "tag": "Culture",
+ "section": "culture",
+ "og": "/img/og-brazil-quiz-facts.jpg",
+ "og_lines": [
+  "5 questions about Brazil",
+  "almost everyone",
+  "gets wrong"
+ ],
+ "title": "Brazil Quiz: 5 Questions Almost Everyone Gets Wrong | BrasilBuzz",
+ "h1": "12 Things About Brazil That Surprise Almost Everyone",
+ "card": "Brazil Quiz: 5 Questions Almost Everyone Gets Wrong",
+ "desc": "Is Brazil bigger than the continental US? Which Brazilian city was once the capital of a European empire? Take the quick quiz, then read 12 facts that surprise almost everyone.",
+ "dek": "It is bigger than the continental United States, it once ruled a European empire, and it built its capital in under four years. Here is the Brazil most people never hear about.",
+ "quiz": {
+  "id": "brazil-facts",
+  "label": "Quick Brazil quiz",
+  "hint": "Tap an answer. The full story is right below.",
+  "questions": [
+   {
+    "q": "Is Brazil bigger than the continental United States (the lower 48 states)?",
+    "options": [
+     "Yes, it's bigger",
+     "No, it's smaller",
+     "They're exactly the same size"
+    ],
+    "answer": 0,
+    "fact": "Brazil covers about 8.5 million km² (3.3 million sq mi). The lower 48 US states cover about 8.1 million km². Only Russia, Canada, the US (with Alaska) and China are bigger."
+   },
+   {
+    "q": "How many countries share a border with Brazil?",
+    "options": [
+     "4",
+     "7",
+     "10",
+     "13"
+    ],
+    "answer": 2,
+    "fact": "Ten: nine South American countries (every one except Chile and Ecuador) plus France, through French Guiana."
+   },
+   {
+    "q": "Which Brazilian city was once the capital of a European empire?",
+    "options": [
+     "Salvador",
+     "Rio de Janeiro",
+     "São Paulo",
+     "Brasília"
+    ],
+    "answer": 1,
+    "fact": "Rio de Janeiro. The Portuguese royal family fled Napoleon in 1807, and from 1808 to 1821 the Portuguese Empire was run from Rio. It is the only time a European empire was ruled from the Americas."
+   },
+   {
+    "q": "Which country has the largest Japanese community outside Japan?",
+    "options": [
+     "United States",
+     "Peru",
+     "Brazil",
+     "Canada"
+    ],
+    "answer": 2,
+    "fact": "Brazil, with around 2 million people of Japanese descent. Immigration started in 1908, when the ship Kasato Maru arrived in the port of Santos."
+   },
+   {
+    "q": "Brazil's capital, Brasília, was built from scratch. How long did it take?",
+    "options": [
+     "Under 4 years",
+     "About 15 years",
+     "About 30 years",
+     "Over 50 years"
+    ],
+    "answer": 0,
+    "fact": "Under four years. Construction started in 1956 and the city was inaugurated on April 21, 1960, in the middle of the country's empty central plateau."
+   }
+  ],
+  "verdicts": [
+   {
+    "min": 1,
+    "title": "Perfect score! You know Brazil better than most Brazilians.",
+    "text": "Think you know everything? Some of the 12 facts below might still surprise you."
+   },
+   {
+    "min": 0.6,
+    "title": "Not bad at all!",
+    "text": "You know more than most. The 12 facts below fill in the gaps."
+   },
+   {
+    "min": 0,
+    "title": "Brazil is full of surprises.",
+    "text": "Most people miss these too. Scroll down for the full story behind every answer."
+   }
+  ]
+ },
+ "body": [
+  [
+   "It is bigger than the continental United States",
+   [
+    "Brazil is the fifth-largest country in the world, at about 8.5 million square kilometers. That is larger than the 48 contiguous US states combined, and almost half of South America.",
+    "It is so wide that it has four time zones. When it is noon in São Paulo, it is still 11 a.m. in Manaus, in the heart of the Amazon."
+   ]
+  ],
+  [
+   "They speak Portuguese, not Spanish",
+   [
+    "This is the mistake visitors make most often. Brazil is the only country in the Americas where Portuguese is the official language, a legacy of more than 300 years as a Portuguese colony.",
+    "With more than 200 million people, Brazil has far more Portuguese speakers than Portugal itself, which has about 10 million."
+   ]
+  ],
+  [
+   "It borders 10 countries",
+   [
+    "Brazil shares a border with every South American country except Chile and Ecuador: Argentina, Bolivia, Colombia, Guyana, Paraguay, Peru, Suriname, Uruguay and Venezuela. The tenth neighbor is France, through French Guiana, which is part of France and of the European Union. Brazil is the country France shares its longest land border with."
+   ]
+  ],
+  [
+   "A European empire was once ruled from Rio",
+   [
+    "In 1807, with Napoleon's army marching on Lisbon, the Portuguese royal family boarded ships and sailed to Brazil. From 1808 to 1821, Rio de Janeiro was the capital of the entire Portuguese Empire.",
+    "When the king went home, his son stayed, declared independence in 1822 and became Emperor Pedro I. Brazil was a monarchy, with its own emperors, until 1889."
+   ]
+  ],
+  [
+   "It has the largest Japanese community outside Japan",
+   [
+    "About 2 million Brazilians have Japanese ancestry. The first immigrants arrived in 1908 aboard the Kasato Maru to work on coffee farms.",
+    "Today São Paulo's Liberdade neighborhood is full of Japanese shops, restaurants and red lantern-shaped street lamps, and sushi is as common in Brazil as pizza."
+   ]
+  ],
+  [
+   "The capital was built in under four years",
+   [
+    "Brasília did not exist before 1956. President Juscelino Kubitschek promised \"fifty years of progress in five\" and built a whole new capital in the empty center of the country.",
+    "Urban planner Lúcio Costa drew the city in the shape of an airplane (some say a bird), and architect Oscar Niemeyer designed its futuristic buildings. It was inaugurated in 1960 and is now a UNESCO World Heritage Site."
+   ]
+  ],
+  [
+   "Voting is mandatory",
+   [
+    "Brazilians between 18 and 70 who can read and write are required by law to vote. Skip an election without a justification and you pay a small fine, and until you settle it you can have trouble getting a passport or a government job."
+   ]
+  ],
+  [
+   "Your morning coffee probably came from Brazil",
+   [
+    "Brazil has been the world's largest coffee producer for more than 150 years, and today it grows roughly a third of all the coffee on the planet. Most of it comes from Minas Gerais, São Paulo and Espírito Santo."
+   ]
+  ],
+  [
+   "Most of the Amazon is in Brazil",
+   [
+    "About 60% of the Amazon rainforest lies inside Brazil. The Amazon River carries more water than any other river on Earth, more than the next seven largest rivers combined."
+   ]
+  ],
+  [
+   "There is an island no one is allowed to visit",
+   [
+    "Off the coast of São Paulo sits Ilha da Queimada Grande, better known as Snake Island. It is home to the golden lancehead, one of the most venomous snakes in the Americas, and landing there is banned for almost everyone."
+   ],
+   {
+    "link": "/story/snake-island-brazil/",
+    "text": "Read the full story of Snake Island →"
+   }
+  ],
+  [
+   "No country has won more World Cups",
+   [
+    "Brazil has won the FIFA World Cup five times (1958, 1962, 1970, 1994 and 2002), more than any other nation. It is also the only team that has played in every World Cup ever held."
+   ]
+  ],
+  [
+   "Christmas is in summer",
+   [
+    "Most of Brazil is in the Southern Hemisphere, so December is summer. In Rio, Christmas often means 35°C (95°F) and a day at the beach, under the gaze of Christ the Redeemer, finished in 1931 and named one of the New Seven Wonders of the World in 2007."
+   ]
+  ]
+ ],
+ "date": "2026-12-03",
+ "numbered": true
+}

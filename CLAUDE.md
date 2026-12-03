@@ -15,7 +15,7 @@ public/                  ← Netlify publish dir (only this is deployed)
 ├── index.html           ← home (cards by section)
 ├── story/{slug}/index.html
 ├── about/ contact/ privacy/ terms/   404.html
-├── assets/style.v1.css  ← all styles
+├── assets/style.v2.css  ← all styles
 ├── assets/app.v1.js     ← quiz engine (defer)
 ├── img/og-{slug}.jpg    ← 1200x630 OG images (also the home cards)
 ├── ads.txt  favicon.svg
@@ -53,7 +53,7 @@ Every `.ad` container reserves its min-height (CLS). Valid `data-pos` values com
 
 ## Cache
 
-`/assets/*` is immutable for 1 year: **to change CSS/JS, bump the file name** (`style.v2.css`) in `tools/build.py` and rebuild. HTML has no cache rule (Netlify's default revalidates and is purged on each deploy).
+`/assets/*` is immutable for 1 year: **to change CSS/JS, bump the file name** (`style.v3.css`) in `tools/build.py` and rebuild. HTML has no cache rule (Netlify's default revalidates and is purged on each deploy).
 
 ## AG Kit (.agent/)
 

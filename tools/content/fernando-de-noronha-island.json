@@ -1,0 +1,53 @@
+{
+ "slug": "fernando-de-noronha-island",
+ "date": "2026-12-03",
+ "tag": "Travel",
+ "section": "travel",
+ "og_lines": ["The Brazilian paradise", "where visitors pay", "a fee every day"],
+ "title": "Fernando de Noronha: The Brazilian Paradise With a Daily Visitor Fee | BrasilBuzz",
+ "h1": "Fernando de Noronha: The Brazilian Paradise With a Daily Visitor Fee",
+ "card": "Fernando de Noronha: The Brazilian Paradise With a Daily Visitor Fee",
+ "desc": "Dolphins, sea turtles, one of the best beaches in the world and a fee for every day you stay. Take the quick quiz, then discover Brazil's most protected island paradise.",
+ "dek": "Far off Brazil's northeast coast lies a volcanic archipelago so protected that visitors pay for every day they stay. Those who go say it is worth every cent.",
+ "quiz": {
+  "id": "noronha",
+  "label": "Quick travel quiz",
+  "questions": [
+   {"q": "What do visitors to Fernando de Noronha have to pay for every day they stay?",
+    "options": ["Drinking water", "An environmental fee", "A guide", "Nothing, it's free"],
+    "answer": 1,
+    "fact": "An environmental preservation fee, charged per day. Visiting the beaches inside the national marine park requires an additional park ticket."},
+   {"q": "Which famous naturalist visited the islands in 1832?",
+    "options": ["Charles Darwin", "Alexander von Humboldt", "Jacques Cousteau", "David Attenborough"],
+    "answer": 0,
+    "fact": "Charles Darwin, who stopped there aboard HMS Beagle early in the voyage that would inspire his theory of evolution."},
+   {"q": "Why are almost no babies born on the island?",
+    "options": ["It's against the law", "There is no maternity ward", "Superstition", "No one lives there"],
+    "answer": 1,
+    "fact": "There is no maternity ward, so expectant mothers usually travel to the mainland to give birth."},
+   {"q": "Which Noronha beach has been voted the best in the world by travelers several times?",
+    "options": ["Baía do Sancho", "Copacabana", "Praia do Forte", "Jericoacoara"],
+    "answer": 0,
+    "fact": "Baía do Sancho, a cove of turquoise water at the foot of tall cliffs. To get there, you climb down a ladder set into a crack in the rock."}
+  ]
+ },
+ "body": [
+  ["Where it is",
+   ["Fernando de Noronha is an archipelago of 21 volcanic islands in the Atlantic Ocean, about 350 kilometers (220 miles) off Brazil's northeast coast. It belongs to the state of Pernambuco, and flights leave from the cities of Recife and Natal."]],
+  ["Paradise with a daily fee",
+   ["To protect the islands, Brazil charges every visitor an environmental preservation fee for each day they stay, so the longer the trip, the more you pay. Most of the main island and the waters around it are part of a national marine park, created in 1988, which has its own entrance ticket.",
+    "The number of visitors is controlled, and the rules are strict: no feeding animals, no touching turtles, and certain beaches are closed at night during the turtle nesting season."]],
+  ["One of the best beaches in the world",
+   ["Baía do Sancho has topped travelers' rankings of the world's best beaches several times. It is a small cove of turquoise water surrounded by cliffs, and part of the fun is getting there: down a ladder fixed inside a narrow crack in the rock."]],
+  ["Dolphins at breakfast",
+   ["Noronha is famous for its spinner dolphins, which gather by the hundreds in the Bay of Dolphins early in the morning. They get their name from the acrobatic spins they do when they leap out of the water. Swimming in that bay is not allowed, to keep them undisturbed."]],
+  ["Turtles, sharks and crystal-clear water",
+   ["Sea turtles nest on the beaches, reef sharks and rays patrol the shallows, and in the dry season the water is so clear that divers can see dozens of meters ahead. It is considered one of the best diving spots in Brazil."]],
+  ["Darwin was here",
+   ["In February 1832, HMS Beagle anchored at Fernando de Noronha with a young Charles Darwin on board. He went ashore and wrote about the island's volcanic rocks and dense forest in his notes, years before the Galápagos made him famous."]],
+  ["An island where babies are rarely born",
+   ["Around three thousand people live on the island, but there is no maternity ward. Expectant mothers usually fly to the mainland to give birth, so births on Noronha itself are extremely rare."]],
+  ["From prison island to protected paradise",
+   ["For a long time, the islands were used as a prison. The Portuguese built fortresses there in the 18th century, and in the 20th century it held political prisoners. Today the old fort ruins are tourist attractions, and the whole archipelago, together with nearby Atol das Rocas, is a UNESCO World Heritage Site."]]
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "slug": "lencois-maranhenses-lagoons",
+ "date": "2026-12-03",
+ "tag": "Nature",
+ "section": "nature",
+ "og_lines": ["The Brazilian 'desert'", "full of turquoise", "lagoons"],
+ "title": "Lençóis Maranhenses: Brazil's 'Desert' Full of Crystal-Clear Lagoons | BrasilBuzz",
+ "h1": "Lençóis Maranhenses: Brazil's 'Desert' Full of Crystal-Clear Lagoons",
+ "card": "Lençóis Maranhenses: Brazil's 'Desert' Full of Crystal-Clear Lagoons",
+ "desc": "Endless white dunes and thousands of turquoise lagoons: it looks like another planet, and it's in northeastern Brazil. Take the quick quiz, then discover how it works.",
+ "dek": "From the air it looks like someone dropped thousands of swimming pools into the Sahara. This is Lençóis Maranhenses, one of the most surreal landscapes on Earth.",
+ "quiz": {
+  "id": "lencois",
+  "label": "Quick quiz",
+  "questions": [
+   {"q": "What does “Lençóis” mean in Portuguese?",
+    "options": ["Bedsheets", "Sands", "Lakes", "Clouds"],
+    "answer": 0,
+    "fact": "Bedsheets. From above, the white dunes look like sheets spread out on a giant bed. Maranhenses means “from Maranhão,” the state where the park is."},
+   {"q": "What fills the lagoons between the dunes?",
+    "options": ["Ocean tides", "Rain", "A river", "Melting ice"],
+    "answer": 1,
+    "fact": "Rain. During the rainy season, water collects in the valleys between the dunes, held up by a layer of rock beneath the sand."},
+   {"q": "When are the lagoons usually at their fullest?",
+    "options": ["December", "Around June to September", "Only at night", "They are always full"],
+    "answer": 1,
+    "fact": "Around June to September, right after the rainy season. Later in the year many lagoons shrink or dry up completely."},
+   {"q": "What happened to the park in 2024?",
+    "options": ["It closed for good", "It became a UNESCO World Heritage Site", "It was sold", "A volcano erupted"],
+    "answer": 1,
+    "fact": "It was added to UNESCO's World Heritage list, joining places like the Grand Canyon and the Galápagos."}
+  ]
+ },
+ "body": [
+  ["Where it is",
+   ["Lençóis Maranhenses National Park sits on the coast of the state of Maranhão, in northeastern Brazil. Created in 1981, it covers about 1,550 square kilometers (600 square miles) of white sand dunes, some of them dozens of meters high."]],
+  ["Not really a desert",
+   ["It looks like the Sahara, but it gets far more rain than any true desert. That is exactly what makes it special: the rain falls on the dunes and has nowhere to go.",
+    "A layer of rock under the sand keeps the water from draining away, so it gathers in the valleys between the dunes and forms thousands of clear, blue and green lagoons."]],
+  ["A landscape that changes every year",
+   ["The rainy season runs roughly from January to June. The lagoons are usually fullest from around June to September, which is the best time to visit. By the end of the year many of them have shrunk or vanished, only to return with the next rains.",
+    "The wind never stops reshaping the dunes, so the map of lagoons is a little different every year."]],
+  ["Fish in the middle of the dunes",
+   ["One of the park's mysteries is that some lagoons have fish, even though they dry out every year. Scientists believe some fish survive the dry months buried in damp mud, while birds may carry eggs from one lagoon to another."]],
+  ["How to see it",
+   ["Most visitors start from Barreirinhas, the main gateway town, and ride 4x4 trucks across the sand to popular lagoons like Lagoa Azul and Lagoa Bonita. Others stay in Atins, a small village where the dunes meet the sea, or take scenic flights for the famous view from above.",
+    "Swimming in the warm lagoons, surrounded by nothing but white sand, is the highlight of any trip."]],
+  ["A UNESCO World Heritage Site",
+   ["In 2024 UNESCO added Lençóis Maranhenses to its World Heritage list, recognizing it as one of the most remarkable natural landscapes on the planet."]],
+  ["Why it looks like another planet",
+   ["Photographers love it, filmmakers have used it as an alien world, and first-time visitors often say the photos do not do it justice. Few places on Earth combine endless dunes and freshwater swimming in the same frame."]]
+ ]
+}

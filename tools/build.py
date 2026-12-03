@@ -3,16 +3,18 @@
 
     python3 tools/build.py          # regenerate every page
 
-Netlify does NOT run this: commit the generated HTML. Stories live in STORIES below;
-to add one, append a dict (slug, quiz, body…) and its OG image in public/img/.
+Netlify does NOT run this: commit the generated HTML.
+
+Stories live in tools/content/{slug}.json (one file per story; see an existing one for the
+fields). Missing OG images are created with ImageMagick. Also writes sitemap.xml and robots.txt.
 """
-import html, json, os, shutil, subprocess, sys
+import datetime, glob, html, json, os, shutil, subprocess, sys
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 SITE = "https://www.brasilbuzz.com.br"
 GTM = "GTM-NW9VPX49"
 FB_APP = "510385741486539"
-CSS = "/assets/style.v1.css"
+CSS = "/assets/style.v2.css"
 JS = "/assets/app.v1.js"
 DATE = "2026-12-03"
 DATE_H = "December 3, 2026"
@@ -60,6 +62,8 @@ def head(title, desc, path, og_img, og_type="website", extra="", dl=None, robots
       <nav class="site-nav" aria-label="Main">
         <a href="/#culture">Culture</a>
         <a href="/#nature">Nature</a>
+        <a href="/#travel">Travel</a>
+        <a href="/#history">History</a>
       </nav>
     </div>
   </header>
@@ -87,148 +91,42 @@ def ad(pos, cls=None):
 
 
 # ------------------------------------------------------------------ stories
-STORIES = [
-    {
-        "slug": "brazil-quiz-facts",
-        "tag": "Culture",
-        "section": "culture",
-        "og": "/img/og-brazil-quiz-facts.jpg",
-        "og_lines": ["5 questions about Brazil", "almost everyone", "gets wrong"],
-        "title": "Brazil Quiz: 5 Questions Almost Everyone Gets Wrong | BrasilBuzz",
-        "h1": "12 Things About Brazil That Surprise Almost Everyone",
-        "card": "Brazil Quiz: 5 Questions Almost Everyone Gets Wrong",
-        "desc": "Is Brazil bigger than the continental US? Which Brazilian city was once the capital of a European empire? Take the quick quiz, then read 12 facts that surprise almost everyone.",
-        "dek": "It is bigger than the continental United States, it once ruled a European empire, and it built its capital in under four years. Here is the Brazil most people never hear about.",
-        "quiz": {
-            "id": "brazil-facts",
-            "label": "Quick Brazil quiz",
-            "hint": "Tap an answer. The full story is right below.",
-            "questions": [
-                {"q": "Is Brazil bigger than the continental United States (the lower 48 states)?",
-                 "options": ["Yes, it's bigger", "No, it's smaller", "They're exactly the same size"],
-                 "answer": 0,
-                 "fact": "Brazil covers about 8.5 million km² (3.3 million sq mi). The lower 48 US states cover about 8.1 million km². Only Russia, Canada, the US (with Alaska) and China are bigger."},
-                {"q": "How many countries share a border with Brazil?",
-                 "options": ["4", "7", "10", "13"],
-                 "answer": 2,
-                 "fact": "Ten: nine South American countries (every one except Chile and Ecuador) plus France, through French Guiana."},
-                {"q": "Which Brazilian city was once the capital of a European empire?",
-                 "options": ["Salvador", "Rio de Janeiro", "São Paulo", "Brasília"],
-                 "answer": 1,
-                 "fact": "Rio de Janeiro. The Portuguese royal family fled Napoleon in 1807, and from 1808 to 1821 the Portuguese Empire was run from Rio. It is the only time a European empire was ruled from the Americas."},
-                {"q": "Which country has the largest Japanese community outside Japan?",
-                 "options": ["United States", "Peru", "Brazil", "Canada"],
-                 "answer": 2,
-                 "fact": "Brazil, with around 2 million people of Japanese descent. Immigration started in 1908, when the ship Kasato Maru arrived in the port of Santos."},
-                {"q": "Brazil's capital, Brasília, was built from scratch. How long did it take?",
-                 "options": ["Under 4 years", "About 15 years", "About 30 years", "Over 50 years"],
-                 "answer": 0,
-                 "fact": "Under four years. Construction started in 1956 and the city was inaugurated on April 21, 1960, in the middle of the country's empty central plateau."},
-            ],
-            "verdicts": [
-                {"min": 1, "title": "Perfect score! You know Brazil better than most Brazilians.", "text": "Think you know everything? Some of the 12 facts below might still surprise you."},
-                {"min": 0.6, "title": "Not bad at all!", "text": "You know more than most. The 12 facts below fill in the gaps."},
-                {"min": 0, "title": "Brazil is full of surprises.", "text": "Most people miss these too. Scroll down for the full story behind every answer."},
-            ],
-        },
-        "body": [
-            ("It is bigger than the continental United States",
-             ["Brazil is the fifth-largest country in the world, at about 8.5 million square kilometers. That is larger than the 48 contiguous US states combined, and almost half of South America.",
-              "It is so wide that it has four time zones. When it is noon in São Paulo, it is still 11 a.m. in Manaus, in the heart of the Amazon."]),
-            ("They speak Portuguese, not Spanish",
-             ["This is the mistake visitors make most often. Brazil is the only country in the Americas where Portuguese is the official language, a legacy of more than 300 years as a Portuguese colony.",
-              "With more than 200 million people, Brazil has far more Portuguese speakers than Portugal itself, which has about 10 million."]),
-            ("It borders 10 countries",
-             ["Brazil shares a border with every South American country except Chile and Ecuador: Argentina, Bolivia, Colombia, Guyana, Paraguay, Peru, Suriname, Uruguay and Venezuela. The tenth neighbor is France, through French Guiana, which is part of France and of the European Union. Brazil is the country France shares its longest land border with."]),
-            ("A European empire was once ruled from Rio",
-             ["In 1807, with Napoleon's army marching on Lisbon, the Portuguese royal family boarded ships and sailed to Brazil. From 1808 to 1821, Rio de Janeiro was the capital of the entire Portuguese Empire.",
-              "When the king went home, his son stayed, declared independence in 1822 and became Emperor Pedro I. Brazil was a monarchy, with its own emperors, until 1889."]),
-            ("It has the largest Japanese community outside Japan",
-             ["About 2 million Brazilians have Japanese ancestry. The first immigrants arrived in 1908 aboard the Kasato Maru to work on coffee farms.",
-              "Today São Paulo's Liberdade neighborhood is full of Japanese shops, restaurants and red lantern-shaped street lamps, and sushi is as common in Brazil as pizza."]),
-            ("The capital was built in under four years",
-             ["Brasília did not exist before 1956. President Juscelino Kubitschek promised \"fifty years of progress in five\" and built a whole new capital in the empty center of the country.",
-              "Urban planner Lúcio Costa drew the city in the shape of an airplane (some say a bird), and architect Oscar Niemeyer designed its futuristic buildings. It was inaugurated in 1960 and is now a UNESCO World Heritage Site."]),
-            ("Voting is mandatory",
-             ["Brazilians between 18 and 70 who can read and write are required by law to vote. Skip an election without a justification and you pay a small fine, and until you settle it you can have trouble getting a passport or a government job."]),
-            ("Your morning coffee probably came from Brazil",
-             ["Brazil has been the world's largest coffee producer for more than 150 years, and today it grows roughly a third of all the coffee on the planet. Most of it comes from Minas Gerais, São Paulo and Espírito Santo."]),
-            ("Most of the Amazon is in Brazil",
-             ["About 60% of the Amazon rainforest lies inside Brazil. The Amazon River carries more water than any other river on Earth, more than the next seven largest rivers combined."]),
-            ("There is an island no one is allowed to visit",
-             ["Off the coast of São Paulo sits Ilha da Queimada Grande, better known as Snake Island. It is home to the golden lancehead, one of the most venomous snakes in the Americas, and landing there is banned for almost everyone."],
-             {"link": "/story/snake-island-brazil/", "text": "Read the full story of Snake Island →"}),
-            ("No country has won more World Cups",
-             ["Brazil has won the FIFA World Cup five times (1958, 1962, 1970, 1994 and 2002), more than any other nation. It is also the only team that has played in every World Cup ever held."]),
-            ("Christmas is in summer",
-             ["Most of Brazil is in the Southern Hemisphere, so December is summer. In Rio, Christmas often means 35°C (95°F) and a day at the beach, under the gaze of Christ the Redeemer, finished in 1931 and named one of the New Seven Wonders of the World in 2007."]),
-        ],
-        "next": "snake-island-brazil",
-    },
-    {
-        "slug": "snake-island-brazil",
-        "tag": "Nature",
-        "section": "nature",
-        "og": "/img/og-snake-island-brazil.jpg",
-        "og_lines": ["Snake Island:", "the Brazilian island", "no one may visit"],
-        "title": "Snake Island: The Brazilian Island No One Is Allowed to Visit | BrasilBuzz",
-        "h1": "Snake Island: The Brazilian Island No One Is Allowed to Visit",
-        "card": "Snake Island: The Brazilian Island No One Is Allowed to Visit",
-        "desc": "Off the coast of São Paulo lies an island ruled by one of the most venomous snakes in the Americas. Take the quick quiz, then discover the real story of Ilha da Queimada Grande.",
-        "dek": "Just off the coast of São Paulo lies a green, rocky island where one of the most venomous snakes in the Americas lives and nowhere else. Brazil's Navy keeps almost everyone away.",
-        "quiz": {
-            "id": "snake-island",
-            "label": "Quick quiz",
-            "hint": "Tap an answer. The full story is right below.",
-            "questions": [
-                {"q": "True or false: Brazil has an island so full of venomous snakes that visiting is banned.",
-                 "options": ["True", "False"],
-                 "answer": 0,
-                 "fact": "True. Ilha da Queimada Grande, known as Snake Island, is closed to the public. Only authorized researchers can land there."},
-                {"q": "What do the snakes on the island mostly eat?",
-                 "options": ["Mice", "Fish", "Migratory birds", "Other snakes"],
-                 "answer": 2,
-                 "fact": "Birds. There are no mammals for them to hunt, so adult golden lanceheads ambush migratory birds that stop on the island to rest."},
-                {"q": "Roughly how far is Snake Island from the coast of São Paulo state?",
-                 "options": ["Half a mile", "About 20 miles", "About 200 miles", "Over 500 miles"],
-                 "answer": 1,
-                 "fact": "About 33 km (around 20 miles). Close enough to see from some beaches on a clear day."},
-                {"q": "How did the snakes end up on the island?",
-                 "options": ["Pirates left them to guard treasure", "Rising sea levels trapped them", "A shipwreck", "Scientists released them"],
-                 "answer": 1,
-                 "fact": "Rising seas. Thousands of years ago, at the end of the last ice age, the sea rose and cut the island off from the mainland, trapping the snakes, which then evolved into a species of their own. The pirate story is just a legend."},
-            ],
-            "verdicts": [
-                {"min": 1, "title": "Perfect! You're a true Snake Island expert.", "text": "But there's a lot more to the story. Keep reading."},
-                {"min": 0.5, "title": "Good instincts!", "text": "The full story below is even stranger than the quiz."},
-                {"min": 0, "title": "This island is full of surprises.", "text": "Keep reading for the real story behind every answer."},
-            ],
-        },
-        "body": [
-            ("Where it is",
-             ["Ilha da Queimada Grande is a small, rocky island of about 43 hectares (roughly 100 acres) in the Atlantic Ocean, about 33 km off the coast of São Paulo state. From a boat it looks like any other green island: forest, cliffs and a lighthouse on top.",
-              "The name is said to come from attempts to burn its vegetation to clear land for farming (queimada means \"burned\" in Portuguese). It never worked out."]),
-            ("The only home of the golden lancehead",
-             ["The island is the only place on Earth where the golden lancehead (Bothrops insularis) lives. It is a pit viper, a close relative of the jararaca, the mainland lancehead behind most snakebites in Brazil.",
-              "It is pale yellow to light brown, usually under a meter long, and it is listed as critically endangered: its whole world is one small island."]),
-            ("Trapped by the sea",
-             ["Thousands of years ago, when the last ice age ended, melting ice raised the sea level and cut the island off from the mainland. The snakes trapped there were on their own.",
-              "With no mammals to eat, they adapted to the only regular food source: birds that stop on the island during migration."]),
-            ("Venom built for birds",
-             ["A bird bitten by a snake can simply fly away and die somewhere the snake will never find it. Scientists believe that is why the golden lancehead evolved an especially fast-acting venom that works quickly on birds.",
-              "Researchers are studying the venom for possible medical uses. It would not be a first: captopril, one of the world's most widely used blood pressure drugs, was developed from the venom of its mainland cousin, the jararaca."]),
-            ("How many snakes are there?",
-             ["You may have read that there is one snake per square meter. That is an exaggeration. Research surveys estimate the population at a few thousand snakes, and some studies suggest it has been shrinking.",
-              "Still, a few thousand venomous snakes on an island of about 100 acres is more than enough to keep visitors away."]),
-            ("Why no one is allowed to land",
-             ["Visits are restricted by Brazilian law. The Navy, which maintains the island's automated lighthouse, and the federal environmental agency (ICMBio) control access, and only researchers with special permits are allowed to land.",
-              "The ban protects people from the snakes, and the snakes from people: wildlife traffickers, sometimes called biopirates, have tried to capture golden lanceheads to sell on the black market."]),
-            ("The legends",
-             ["Like any forbidden place, Snake Island has its legends: pirates who left the snakes to guard buried treasure, and lighthouse keepers attacked through an open window. None of them has been confirmed. The real story, of a species trapped by the sea that learned to hunt birds, is strange enough."]),
-        ],
-        "next": "brazil-quiz-facts",
-    },
+# ------------------------------------------------------------------ stories
+SECTIONS = [("culture", "Culture"), ("nature", "Nature"), ("travel", "Travel"), ("history", "History")]
+CONTENT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content")
+DEFAULT_VERDICTS = [
+    {"min": 1, "title": "Perfect score!", "text": "You know your stuff. The full story below still has a few surprises."},
+    {"min": 0.5, "title": "Not bad at all!", "text": "Keep reading for the full story behind every answer."},
+    {"min": 0, "title": "Full of surprises, right?", "text": "Scroll down for the real story behind every answer."},
 ]
+
+
+def load_stories():
+    stories = []
+    for f in sorted(glob.glob(os.path.join(CONTENT, "*.json"))):
+        with open(f, encoding="utf-8") as fh:
+            st = json.load(fh)
+        assert st["slug"] == os.path.basename(f)[:-5], f"slug must match file name: {f}"
+        assert st["section"] in dict(SECTIONS), f"unknown section in {f}"
+        for q in st["quiz"]["questions"]:
+            assert 0 <= q["answer"] < len(q["options"]), f"bad answer index in {f}: {q['q']}"
+        st["quiz"].setdefault("verdicts", DEFAULT_VERDICTS)
+        st.setdefault("og", f"/img/og-{st['slug']}.jpg")
+        stories.append(st)
+    # newest first; ties keep a stable order (file name)
+    stories.sort(key=lambda x: x["date"], reverse=True)
+    # "Up next" chain: each story points to the following one, the last loops to the first
+    for i, st in enumerate(stories):
+        st.setdefault("next", stories[(i + 1) % len(stories)]["slug"])
+    return stories
+
+
+def human_date(iso):
+    d = datetime.date.fromisoformat(iso)
+    return d.strftime("%B ") + str(d.day) + d.strftime(", %Y")
+
+
+STORIES = load_stories()
 BY_SLUG = {s["slug"]: s for s in STORIES}
 
 
@@ -237,7 +135,7 @@ def story_page(s):
     nxt = BY_SLUG[s["next"]]
     schema = [
         {"@context": "https://schema.org", "@type": "Article", "headline": s["h1"], "description": s["desc"],
-         "image": [SITE + s["og"]], "datePublished": DATE, "dateModified": DATE,
+         "image": [SITE + s["og"]], "datePublished": s["date"], "dateModified": s.get("updated", s["date"]),
          "author": {"@type": "Organization", "name": "BrasilBuzz", "url": SITE + "/"},
          "publisher": {"@type": "Organization", "name": "BrasilBuzz", "url": SITE + "/"},
          "mainEntityOfPage": SITE + path},
@@ -246,7 +144,7 @@ def story_page(s):
             {"@type": "ListItem", "position": 2, "name": s["tag"], "item": SITE + "/#" + s["section"]},
             {"@type": "ListItem", "position": 3, "name": s["h1"], "item": SITE + path}]},
     ]
-    extra = f'  <meta property="article:published_time" content="{DATE}">\n  <meta property="article:section" content="{s["tag"]}">\n'
+    extra = f'  <meta property="article:published_time" content="{s["date"]}">\n  <meta property="article:section" content="{s["tag"]}">\n'
     extra += '  <script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False) + '</script>\n'
     extra += f'  <script src="{JS}" defer></script>\n'
     dl = {"page_type": "story", "content_category": s["section"], "post_id": s["slug"]}
@@ -262,8 +160,8 @@ def story_page(s):
     out.append(f'        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/#{s["section"]}">{s["tag"]}</a></nav>\n')
     out.append(f'        <h1>{e(s["h1"])}</h1>\n')
     out.append(f'        <p class="dek">{e(s["dek"])}</p>\n')
-    out.append(f'        <div class="byline">By BrasilBuzz Staff · <time datetime="{DATE}">{DATE_H}</time></div>\n')
-    numbered = s["slug"] == "brazil-quiz-facts"
+    out.append(f'        <div class="byline">By BrasilBuzz Staff · <time datetime="{s["date"]}">{human_date(s["date"])}</time></div>\n')
+    numbered = s.get("numbered", False)
     for i, item in enumerate(s["body"], 1):
         h2, paras = item[0], item[1]
         link = item[2] if len(item) > 2 else None
@@ -276,6 +174,12 @@ def story_page(s):
         if i % 3 == 0 and i != len(s["body"]):
             out.append("        " + ad("inread") + "\n")
     out.append(f'        <a class="up-next" href="/story/{nxt["slug"]}/"><small>Up next</small><strong>{e(nxt["card"])} →</strong></a>\n')
+    more = [x for x in STORIES if x["slug"] not in (s["slug"], nxt["slug"])]
+    more.sort(key=lambda x: x["section"] != s["section"])  # same section first
+    if more:
+        out.append('        <h2 class="section-title">More from BrasilBuzz</h2>\n        <div class="cards">\n')
+        out.extend(card(x) for x in more[:3])
+        out.append('        </div>\n')
     out.append("        " + ad("rodape") + "\n")
     out.append('      </article>\n    </main>\n')
     out.append('    <aside class="page-sidebar" aria-label="Sidebar">\n      <div class="sidebar-sticky">\n        ' + ad("barra") + '\n      </div>\n    </aside>\n')
@@ -298,8 +202,7 @@ def home():
     out.append('      <section class="hero">\n        <h1>Brazil, like you’ve never seen it.</h1>\n'
                '        <p>Quizzes, stories and curiosities about the biggest, loudest and most surprising country in South America.</p>\n      </section>\n')
     out.append("      " + ad("topo") + "\n")
-    sections = [("culture", "Culture"), ("nature", "Nature"), ("travel", "Travel")]
-    for key, label in sections:
+    for key, label in SECTIONS:
         items = [s for s in STORIES if s["section"] == key]
         if not items:
             continue
@@ -402,3 +305,19 @@ static("/terms/", "Terms of Use", "Terms of use for the BrasilBuzz website.", f"
 static("/404/", "Page not found", "This page does not exist.", """      <p>Sorry, we couldn't find that page. It may have moved or never existed.</p>
       <p><a href="/">Go to the homepage →</a></p>
 """, robots="noindex, follow")
+
+
+def sitemap():
+    today = datetime.date.today().isoformat()
+    urls = [("/", max(st.get("updated", st["date"]) for st in STORIES), "daily", "1.0")]
+    urls += [(f"/story/{st['slug']}/", st.get("updated", st["date"]), "monthly", "0.8") for st in STORIES]
+    urls += [(p, DATE, "yearly", "0.3") for p in ("/about/", "/contact/", "/privacy/", "/terms/")]
+    rows = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{m}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n" for u, m, c, pr in urls)
+    with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n")
+    with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    print("wrote sitemap.xml (%d urls), robots.txt" % len(urls))
+
+
+sitemap()

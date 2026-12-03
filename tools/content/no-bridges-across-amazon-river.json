@@ -1,0 +1,51 @@
+{
+ "slug": "no-bridges-across-amazon-river",
+ "date": "2026-12-03",
+ "tag": "Nature",
+ "section": "nature",
+ "og_lines": ["Not a single bridge", "crosses the Amazon.", "Here's why"],
+ "title": "There Isn't a Single Bridge Across the Amazon River. Here's Why | BrasilBuzz",
+ "h1": "There Isn't a Single Bridge Across the Amazon River. Here's Why",
+ "card": "There Isn't a Single Bridge Across the Amazon River. Here's Why",
+ "desc": "The largest river on Earth flows for thousands of kilometers without a single bridge. Take the quick quiz, then discover the Amazon's most surprising facts.",
+ "dek": "It carries more water than any other river on the planet, and you cannot cross it by car anywhere along its main channel. Meet the Amazon, a river that breaks every rule.",
+ "quiz": {
+  "id": "amazon-river",
+  "label": "Quick nature quiz",
+  "questions": [
+   {"q": "How many bridges cross the main channel of the Amazon River?",
+    "options": ["None", "3", "12", "Over 50"],
+    "answer": 0,
+    "fact": "None. People and cargo cross by boat and ferry. Bridges exist over some of its tributaries, but not over the Amazon itself."},
+   {"q": "What happens at the famous “Meeting of the Waters” near Manaus?",
+    "options": ["A waterfall forms", "Two rivers flow side by side without mixing", "The river flows backward", "The water turns pink"],
+    "answer": 1,
+    "fact": "Two rivers flow side by side without mixing for kilometers: the dark Rio Negro and the sandy-colored Solimões, which have different temperatures, speeds and densities."},
+   {"q": "Where does the name “Amazon” come from?",
+    "options": ["An Indigenous word for “big river”", "Female warriors from Greek mythology", "A Portuguese king", "A local bird"],
+    "answer": 1,
+    "fact": "Greek mythology. A Spanish expedition in 1542 reported fighting women warriors along the river, and compared them to the Amazons of Greek legend."},
+   {"q": "What color is the Amazon's famous river dolphin?",
+    "options": ["Gray", "Black", "Pink", "White"],
+    "answer": 2,
+    "fact": "Pink. The boto, or Amazon river dolphin, gets pinker with age, and it is the subject of many local legends."}
+  ]
+ },
+ "body": [
+  ["A river with no bridges",
+   ["The Amazon flows for about 6,400 kilometers (4,000 miles), from the Andes in Peru to the Atlantic coast of Brazil, and not one bridge crosses its main channel. There are bridges over some of its tributaries, like the long one over the Rio Negro at Manaus, but none over the Amazon itself."]],
+  ["Why nobody has built one",
+   ["Most of the river runs through dense rainforest with very few people and very few roads, so a bridge would have little traffic on either side. Boats are the main way to get around.",
+    "The river is also a nightmare for engineers. Its level can rise and fall by many meters between the dry and rainy seasons, its banks are soft and constantly shifting, and in the wet season it can spread out over the forest for kilometers. Ferries are simply cheaper and more practical."]],
+  ["The largest river on Earth",
+   ["Whether the Amazon or the Nile is the longest is still debated, but there is no debate about size. The Amazon carries more water than any other river in the world, roughly a fifth of all the river water that flows into the oceans."]],
+  ["A freshwater sea",
+   ["The Amazon pushes so much fresh water into the Atlantic that, in 1500, the Spanish navigator Vicente Yáñez Pinzón found he could drink seawater far from land. He called it the “Mar Dulce,” the sweet sea."]],
+  ["The Meeting of the Waters",
+   ["Near Manaus, the black waters of the Rio Negro meet the sandy-brown waters of the Solimões, as the upper Amazon is called in Brazil. Because they have different temperatures, speeds and densities, they flow side by side for kilometers before mixing, two colors of water in the same river. Boat tours take visitors right to the line."]],
+  ["Named after Greek warriors",
+   ["In 1542 the Spanish explorer Francisco de Orellana led the first European expedition down the river. His chronicler described battles with fierce women warriors, and the Spaniards named the river after the Amazons of Greek mythology."]],
+  ["Pink dolphins and old legends",
+   ["The Amazon is home to the boto, a river dolphin that turns pink as it gets older. In local folklore, the boto can transform into a handsome man in a white suit who seduces young women at village parties, then returns to the river before dawn. He is said to wear a hat to hide the blowhole on top of his head."]]
+ ]
+}

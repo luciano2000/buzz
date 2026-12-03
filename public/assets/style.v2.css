@@ -1,4 +1,4 @@
-/* BrasilBuzz — shared styles (v1). Rename the file to bust the 1-year cache. */
+/* BrasilBuzz — shared styles (v2). Rename the file to bust the 1-year cache. */
 :root {
   --yellow: #ffd700;
   --wine: #9d0d28;
@@ -183,3 +183,8 @@ a:hover { color: var(--wine-dark); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* "More from BrasilBuzz" inside the article: keep the small section-title look */
+.story .section-title { font-family: var(--font); font-size: 14px; line-height: 1.4; margin: 40px 0 16px; }
+.story .cards { grid-template-columns: 1fr; }
+@media (min-width: 640px) { .story .cards { grid-template-columns: repeat(3, 1fr); } .story .card h3 { font-size: 18px; } .story .card p { display: none; } }

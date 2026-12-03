@@ -1,0 +1,133 @@
+{
+ "slug": "snake-island-brazil",
+ "tag": "Nature",
+ "section": "nature",
+ "og": "/img/og-snake-island-brazil.jpg",
+ "og_lines": [
+  "Snake Island:",
+  "the Brazilian island",
+  "no one may visit"
+ ],
+ "title": "Snake Island: The Brazilian Island No One Is Allowed to Visit | BrasilBuzz",
+ "h1": "Snake Island: The Brazilian Island No One Is Allowed to Visit",
+ "card": "Snake Island: The Brazilian Island No One Is Allowed to Visit",
+ "desc": "Off the coast of São Paulo lies an island ruled by one of the most venomous snakes in the Americas. Take the quick quiz, then discover the real story of Ilha da Queimada Grande.",
+ "dek": "Just off the coast of São Paulo lies a green, rocky island where one of the most venomous snakes in the Americas lives and nowhere else. Brazil's Navy keeps almost everyone away.",
+ "quiz": {
+  "id": "snake-island",
+  "label": "Quick quiz",
+  "hint": "Tap an answer. The full story is right below.",
+  "questions": [
+   {
+    "q": "True or false: Brazil has an island so full of venomous snakes that visiting is banned.",
+    "options": [
+     "True",
+     "False"
+    ],
+    "answer": 0,
+    "fact": "True. Ilha da Queimada Grande, known as Snake Island, is closed to the public. Only authorized researchers can land there."
+   },
+   {
+    "q": "What do the snakes on the island mostly eat?",
+    "options": [
+     "Mice",
+     "Fish",
+     "Migratory birds",
+     "Other snakes"
+    ],
+    "answer": 2,
+    "fact": "Birds. There are no mammals for them to hunt, so adult golden lanceheads ambush migratory birds that stop on the island to rest."
+   },
+   {
+    "q": "Roughly how far is Snake Island from the coast of São Paulo state?",
+    "options": [
+     "Half a mile",
+     "About 20 miles",
+     "About 200 miles",
+     "Over 500 miles"
+    ],
+    "answer": 1,
+    "fact": "About 33 km (around 20 miles). Close enough to see from some beaches on a clear day."
+   },
+   {
+    "q": "How did the snakes end up on the island?",
+    "options": [
+     "Pirates left them to guard treasure",
+     "Rising sea levels trapped them",
+     "A shipwreck",
+     "Scientists released them"
+    ],
+    "answer": 1,
+    "fact": "Rising seas. Thousands of years ago, at the end of the last ice age, the sea rose and cut the island off from the mainland, trapping the snakes, which then evolved into a species of their own. The pirate story is just a legend."
+   }
+  ],
+  "verdicts": [
+   {
+    "min": 1,
+    "title": "Perfect! You're a true Snake Island expert.",
+    "text": "But there's a lot more to the story. Keep reading."
+   },
+   {
+    "min": 0.5,
+    "title": "Good instincts!",
+    "text": "The full story below is even stranger than the quiz."
+   },
+   {
+    "min": 0,
+    "title": "This island is full of surprises.",
+    "text": "Keep reading for the real story behind every answer."
+   }
+  ]
+ },
+ "body": [
+  [
+   "Where it is",
+   [
+    "Ilha da Queimada Grande is a small, rocky island of about 43 hectares (roughly 100 acres) in the Atlantic Ocean, about 33 km off the coast of São Paulo state. From a boat it looks like any other green island: forest, cliffs and a lighthouse on top.",
+    "The name is said to come from attempts to burn its vegetation to clear land for farming (queimada means \"burned\" in Portuguese). It never worked out."
+   ]
+  ],
+  [
+   "The only home of the golden lancehead",
+   [
+    "The island is the only place on Earth where the golden lancehead (Bothrops insularis) lives. It is a pit viper, a close relative of the jararaca, the mainland lancehead behind most snakebites in Brazil.",
+    "It is pale yellow to light brown, usually under a meter long, and it is listed as critically endangered: its whole world is one small island."
+   ]
+  ],
+  [
+   "Trapped by the sea",
+   [
+    "Thousands of years ago, when the last ice age ended, melting ice raised the sea level and cut the island off from the mainland. The snakes trapped there were on their own.",
+    "With no mammals to eat, they adapted to the only regular food source: birds that stop on the island during migration."
+   ]
+  ],
+  [
+   "Venom built for birds",
+   [
+    "A bird bitten by a snake can simply fly away and die somewhere the snake will never find it. Scientists believe that is why the golden lancehead evolved an especially fast-acting venom that works quickly on birds.",
+    "Researchers are studying the venom for possible medical uses. It would not be a first: captopril, one of the world's most widely used blood pressure drugs, was developed from the venom of its mainland cousin, the jararaca."
+   ]
+  ],
+  [
+   "How many snakes are there?",
+   [
+    "You may have read that there is one snake per square meter. That is an exaggeration. Research surveys estimate the population at a few thousand snakes, and some studies suggest it has been shrinking.",
+    "Still, a few thousand venomous snakes on an island of about 100 acres is more than enough to keep visitors away."
+   ]
+  ],
+  [
+   "Why no one is allowed to land",
+   [
+    "Visits are restricted by Brazilian law. The Navy, which maintains the island's automated lighthouse, and the federal environmental agency (ICMBio) control access, and only researchers with special permits are allowed to land.",
+    "The ban protects people from the snakes, and the snakes from people: wildlife traffickers, sometimes called biopirates, have tried to capture golden lanceheads to sell on the black market."
+   ]
+  ],
+  [
+   "The legends",
+   [
+    "Like any forbidden place, Snake Island has its legends: pirates who left the snakes to guard buried treasure, and lighthouse keepers attacked through an open window. None of them has been confirmed. The real story, of a species trapped by the sea that learned to hunt birds, is strange enough."
+   ]
+  ]
+ ],
+ "date": "2026-12-03"
+}
