@@ -18,7 +18,7 @@ public/                  ← Netlify publish dir (only this is deployed)
 ├── assets/style.v3.css  ← all styles ("paper collage" look, same as FluxoViral VITRINE)
 ├── assets/fonts/        ← self-hosted Anton, Inter, Special Elite (woff2, latin)
 ├── assets/app.v1.js     ← quiz engine (defer)
-├── img/og-{slug}.jpg    ← 1200x630 OG images (also the home cards)
+├── img/og-{slug}.v2.jpg ← 1200x630 OG images for social sharing (home cards are text-only)
 ├── ads.txt  favicon.svg
 tools/build.py           ← page generator (stdlib only), NOT run by Netlify
 tools/fonts/             ← TTFs used by ImageMagick for the OG images

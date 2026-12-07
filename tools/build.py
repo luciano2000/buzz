@@ -193,8 +193,7 @@ def story_page(s):
 
 def card(s):
     return (f'        <a class="card" href="/story/{s["slug"]}/">\n'
-            f'          <div class="card-art"><img src="{s["og"]}" alt="" width="1200" height="630" loading="lazy"></div>\n'
-            f'          <div class="card-body"><span class="card-tag">{s["tag"]}</span><h3>{e(s["card"])}</h3><p>{e(s["desc"].split(" Take the quick quiz")[0])}</p></div>\n'
+            f'          <div class="card-body"><span class="card-tag">Quiz · {s["tag"]}</span><h3>{e(s["card"])}</h3><p>{e(s["desc"].split(" Take the quick quiz")[0])}</p></div>\n'
             f'        </a>\n')
 
 
