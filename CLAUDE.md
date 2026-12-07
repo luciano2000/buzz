@@ -15,11 +15,13 @@ public/                  ← Netlify publish dir (only this is deployed)
 ├── index.html           ← home (cards by section)
 ├── story/{slug}/index.html
 ├── about/ contact/ privacy/ terms/   404.html
-├── assets/style.v2.css  ← all styles
+├── assets/style.v3.css  ← all styles ("paper collage" look, same as FluxoViral VITRINE)
+├── assets/fonts/        ← self-hosted Anton, Inter, Special Elite (woff2, latin)
 ├── assets/app.v1.js     ← quiz engine (defer)
 ├── img/og-{slug}.jpg    ← 1200x630 OG images (also the home cards)
 ├── ads.txt  favicon.svg
 tools/build.py           ← page generator (stdlib only), NOT run by Netlify
+tools/fonts/             ← TTFs used by ImageMagick for the OG images
 netlify.toml
 ```
 
@@ -53,7 +55,7 @@ Every `.ad` container reserves its min-height (CLS). Valid `data-pos` values com
 
 ## Cache
 
-`/assets/*` is immutable for 1 year: **to change CSS/JS, bump the file name** (`style.v3.css`) in `tools/build.py` and rebuild. HTML has no cache rule (Netlify's default revalidates and is purged on each deploy).
+`/assets/*` is immutable for 1 year: **to change CSS/JS, bump the file name** (`style.v4.css`) in `tools/build.py` and rebuild. HTML has no cache rule (Netlify's default revalidates and is purged on each deploy).
 
 ## AG Kit (.agent/)
 

@@ -14,7 +14,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path
 SITE = "https://www.brasilbuzz.com.br"
 GTM = "GTM-NW9VPX49"
 FB_APP = "510385741486539"
-CSS = "/assets/style.v2.css"
+CSS = "/assets/style.v3.css"
 JS = "/assets/app.v1.js"
 DATE = "2026-12-03"
 DATE_H = "December 3, 2026"
@@ -41,7 +41,10 @@ def head(title, desc, path, og_img, og_type="website", extra="", dl=None, robots
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://securepubads.g.doubleclick.net">
   <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="preload" href="/assets/fonts/anton.v1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter.v1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{CSS}">
+  <meta name="theme-color" content="#EFE7D4">
   <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="BrasilBuzz">
   <meta property="og:title" content="{e(title.split(' | ')[0])}">
@@ -58,7 +61,7 @@ def head(title, desc, path, og_img, og_type="website", extra="", dl=None, robots
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <header class="site-header">
     <div class="wrap">
-      <a class="logo" href="/" aria-label="BrasilBuzz home"><img src="/favicon.svg" alt="" width="30" height="30"><b>Brasil</b><span>Buzz</span></a>
+      <a class="logo" href="/" aria-label="BrasilBuzz home"><i></i>Brasil<span>Buzz</span></a>
       <nav class="site-nav" aria-label="Main">
         <a href="/#culture">Culture</a>
         <a href="/#nature">Nature</a>
@@ -111,7 +114,7 @@ def load_stories():
         for q in st["quiz"]["questions"]:
             assert 0 <= q["answer"] < len(q["options"]), f"bad answer index in {f}: {q['q']}"
         st["quiz"].setdefault("verdicts", DEFAULT_VERDICTS)
-        st.setdefault("og", f"/img/og-{st['slug']}.jpg")
+        st.setdefault("og", f"/img/og-{st['slug']}.v2.jpg")
         stories.append(st)
     # newest first; ties keep a stable order (file name)
     stories.sort(key=lambda x: x["date"], reverse=True)
@@ -199,7 +202,7 @@ def home():
     desc = "BrasilBuzz: quizzes, stories and curiosities about the weird, wonderful and surprising side of Brazil."
     out = [head("BrasilBuzz — The Weird, Wonderful and Surprising Side of Brazil", desc, "/", STORIES[0]["og"], dl={"page_type": "home"})]
     out.append('  <div class="wrap">\n    <main>\n')
-    out.append('      <section class="hero">\n        <h1>Brazil, like you’ve never seen it.</h1>\n'
+    out.append('      <section class="hero">\n        <div class="hero-kicker"><i></i>Quizzes &amp; stories</div>\n        <h1>Brazil, like you’ve <em>never</em> seen it.</h1>\n'
                '        <p>Quizzes, stories and curiosities about the biggest, loudest and most surprising country in South America.</p>\n      </section>\n')
     out.append("      " + ad("topo") + "\n")
     for key, label in SECTIONS:
@@ -242,12 +245,25 @@ def og_image(s):
         print("WARNING: ImageMagick not found, create", s["og"], "by hand")
         return
     os.makedirs(os.path.dirname(target), exist_ok=True)
-    subprocess.run([magick, "-size", "1200x630", "xc:#9d0d28",
-                    "-fill", "#ffd700", "-draw", "rectangle 0,560 1200,630",
-                    "-font", "DejaVu-Sans-Bold", "-pointsize", "30", "-fill", "#ffd700", "-annotate", "+70+100", f"QUICK QUIZ · {s['tag'].upper()}",
-                    "-font", "DejaVu-Sans-Bold", "-pointsize", "76", "-fill", "white", "-interline-spacing", "6", "-annotate", "+70+220", "\n".join(s["og_lines"]),
-                    "-font", "DejaVu-Sans-Bold", "-pointsize", "34", "-fill", "#9d0d28", "-annotate", "+70+608", "BRASILBUZZ",
-                    "-quality", "82", "-strip", target], check=True)
+    fonts = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+    anton, typewriter = os.path.join(fonts, "Anton-Regular.ttf"), os.path.join(fonts, "SpecialElite-Regular.ttf")
+    kicker = f" QUICK QUIZ · {s['tag'].upper()} "
+    subprocess.run([magick, "-size", "1200x630", "xc:#EFE7D4",
+                    # paper card with a hard shadow
+                    "-fill", "rgba(27,27,27,0.3)", "-draw", "roundrectangle 52,52 1162,598 26,26",
+                    "-fill", "#F7F1E3", "-stroke", "rgba(27,27,27,0.25)", "-draw", "roundrectangle 40,40 1150,586 26,26", "-stroke", "none",
+                    # tilted typewriter chip
+                    "(", "+size", "-background", "#1B1B1B", "-fill", "white", "-font", typewriter, "-pointsize", "30", f"label:{kicker}",
+                    "-bordercolor", "#1B1B1B", "-border", "10x8", "-background", "none", "-rotate", "-3", ")",
+                    "-geometry", "+86+76", "-composite",
+                    # headline
+                    "-font", anton, "-pointsize", "92", "-fill", "#1B1B1B", "-interline-spacing", "-4",
+                    "-annotate", "+90+262", "\n".join(l.upper() for l in s["og_lines"]),
+                    # tilted red brand block
+                    "(", "+size", "-background", "#D8352A", "-fill", "white", "-font", anton, "-pointsize", "40", "label: BRASILBUZZ ",
+                    "-bordercolor", "#D8352A", "-border", "6x4", "-background", "none", "-rotate", "-2", ")",
+                    "-gravity", "northeast", "-geometry", "+86+70", "-composite",
+                    "-quality", "84", "-strip", target], check=True)
     print("wrote", s["og"].lstrip("/"))
 
 
